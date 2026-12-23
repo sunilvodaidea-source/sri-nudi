@@ -327,10 +327,6 @@ function renderPostCard(item, canManage, isAdminNow, onLike, onComment, onDelete
     dateEl.textContent = new Date(Number(item.createdAtMs)).toLocaleString("kn-IN", { timeZone: "Asia/Kolkata" });
   }
 
-  const textEl = document.createElement("div");
-  textEl.className = "post-text";
-  textEl.textContent = item.text || "";
-
   const photoEl = document.createElement("div");
   photoEl.className = "post-photo";
   if (item.photo) {
@@ -339,6 +335,10 @@ function renderPostCard(item, canManage, isAdminNow, onLike, onComment, onDelete
     photoEl.appendChild(img);
     loadMegaPostPhoto(item.photo, img);
   }
+
+  const textEl = document.createElement("div");
+  textEl.className = "post-text";
+  textEl.textContent = item.text || "";
 
   const actionsEl = document.createElement("div");
   actionsEl.className = "actions";
@@ -413,7 +413,7 @@ function renderPostCard(item, canManage, isAdminNow, onLike, onComment, onDelete
     toolsEl.appendChild(delBtn);
   }
 
-  postDiv.append(dateEl, textEl, photoEl, actionsEl, cmtList, cmtForm, toolsEl);
+  postDiv.append(dateEl, photoEl, textEl, actionsEl, cmtList, cmtForm, toolsEl);
   return postDiv;
 }
 
