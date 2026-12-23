@@ -82,10 +82,14 @@ body.slave #loginBtn, body.slave .post-tools, body.slave .new-post-box{display:n
 <script>
 const MASTER_ORIGIN = "https://sri-nudi.vercel.app";
 const API_BASE = MASTER_ORIGIN;
-const IS_MASTER = location.hostname === "sri-nudi.vercel.app" || location.hostname === "localhost";
+const MASTER_HOSTS = ["sri-nudi.vercel.app", "localhost", "127.0.0.1"];
+const IS_MASTER = MASTER_HOSTS.includes(location.hostname);
 
 if (!IS_MASTER) {
   document.body.classList.add("slave");
+  document.body.classList.add("locked");
+  document.getElementById("loginBtn")?.remove();
+  document.querySelector(".new-post-box")?.remove();
 }
 
 const firebaseConfig = {
