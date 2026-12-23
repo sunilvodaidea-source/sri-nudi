@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# ಅಗತ್ಯವಿದ್ದರೆ ಖಾಸಗಿ ಅಥವಾ API ರೂಟ್‌ಗಳನ್ನು ಬ್ಲಾಕ್ ಮಾಡಿ
+# Disallow: /api/
+# Disallow: /admin/
+
+Sitemap: https://shree-nudi.vercel.app/sitemap.xml
