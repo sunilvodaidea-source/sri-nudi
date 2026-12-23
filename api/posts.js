@@ -37,9 +37,13 @@ async function redisPipeline(commands) {
 }
 
 async function verifyAdminToken(authHeader) {
-  if (!authHeader || !authHeader.startsWith("Bearer ")) return null;
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return { uid: null, reason: "missing_bearer" };
+  }
   const idToken = authHeader.slice(7).trim();
-  if (!idToken || !FIREBASE_API_KEY) return null;
+  if (!idToken || !FIREBASE_API_KEY) {
+    return { uid: null, reason: "missing_token_or_key" };
+  }
 
   const res = await fetch(
     `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${FIREBASE_API_KEY}`,
@@ -49,20 +53,18 @@ async function verifyAdminToken(authHeader) {
       body: JSON.stringify({ idToken }),
     }
   );
-  if (!res.ok) return null;
-  const data = await res.json();
-  const uid = data?.users?.[0]?.localId;
-  return uid === ALLOWED_UID ? uid : null;
-}
-
-function safeParse(str) {
-  try {
-    return str ? JSON.parse(str) : null;
-  } catch {
-    return null;
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    return {
+      uid: null,
+      reason: data?.error?.message || `lookup_http_${res.status}`,
+    };
   }
+  const uid = data?.users?.[0]?.localId || null;
+  if (!uid) return { uid: null, reason: "no_user_in_lookup" };
+  if (!ALLOWED_UIDS.has(uid)) return { uid: null, reason: `uid_not_allowed:${uid}` };
+  return { uid, reason: "ok" };
 }
-
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,PATCH,DELETE,OPTIONS");
