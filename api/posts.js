@@ -65,6 +65,13 @@ async function verifyAdminToken(authHeader) {
   if (!ALLOWED_UIDS.has(uid)) return { uid: null, reason: `uid_not_allowed:${uid}` };
   return { uid, reason: "ok" };
 }
+function safeParse(str) {
+  try {
+    return str ? JSON.parse(str) : null;
+  } catch {
+    return null;
+  }
+}
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,PATCH,DELETE,OPTIONS");
