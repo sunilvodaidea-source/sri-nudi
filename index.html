@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ಶ್ರೀ ನುಡಿ</title>
+<link rel="icon" href="data:,">
 <script src="https://unpkg.com/megajs@1.3.10/dist/main.browser-umd.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -12,15 +13,32 @@ body{font-family:"Noto Sans Kannada",system-ui,Arial,sans-serif;background:#fff;
 .topbar{height:52px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 60px;border-bottom:1px solid #eee}
 .topbar h1{font-size:22px;font-weight:700;margin-left:30px}
 .topbar button{padding:7px 12px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer}
-.top-info{display:flex;justify-content:space-between;align-items:flex-start;max-width:1200px;margin:0 auto;padding:18px 20px 14px;background:#fff;border-bottom:1px solid #eee}
+
+.top-info{
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr);
+  align-items:center;
+  gap:16px;
+  max-width:1200px;
+  margin:0 auto;
+  padding:18px 20px 14px;
+  background:#fff;
+  border-bottom:1px solid #eee;
+}
 .admin-left{text-align:center;min-width:230px}
 .admin-left small{color:#000;font-weight:900;font-size:15px}
 .admin-left h3{font-weight:900;font-size:20px;color:#000;margin:6px 0}
 .admin-left a{color:#1a5fb4;font-size:13px;word-break:break-all;text-decoration:none;font-weight:700}
 .admin-left img{width:110px;height:110px;object-fit:cover;border-radius:50%;margin-top:12px;display:block;margin-left:auto;margin-right:auto;border:2px solid #eee}
-.sharada-right{text-align:center;min-width:230px}
-.sharada-right .head{font-weight:700;font-size:16px;margin-bottom:10px}
-.sharada-right img{width:210px;height:150px;object-fit:cover;display:block;margin:0 auto;border-radius:8px}
+
+.sharada-center{text-align:center;min-width:230px}
+.sharada-center .head{font-weight:700;font-size:18px;margin-bottom:10px}
+.sharada-center img{width:210px;height:150px;object-fit:cover;display:block;margin:0 auto;border-radius:8px}
+
+.corner-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;justify-self:end}
+.corner-right img{width:130px;height:130px;object-fit:cover;border-radius:10px;border:1px solid #eee;background:#fafafa}
+.corner-btn{padding:6px 12px;border:1px solid #0b7ac2;color:#0b7ac2;background:#fff;border-radius:16px;cursor:pointer;font-size:12px;font-weight:600}
+
 .center{max-width:800px;margin:0 auto;overflow-y:auto;height:calc(100vh - 52px - 235px);padding:18px 20px;background:#fff}
 .post{background:#fff;padding:16px 0;margin-bottom:16px;border-bottom:1px solid #eee}
 .post .new{min-height:100px;outline:none;white-space:pre-wrap;font-size:19px;line-height:1.8;border:1px solid #ccc;border-radius:12px;padding:14px;background:#fff;cursor:text}
@@ -45,9 +63,18 @@ body{font-family:"Noto Sans Kannada",system-ui,Arial,sans-serif;background:#fff;
 .cmt-form .cmt-name{width:130px}
 .cmt-form .cmt-text{flex:1;min-width:160px}
 .cmt-form button{padding:6px 12px;border:none;background:#0b7ac2;color:#fff;border-radius:10px;cursor:pointer;font-family:inherit}
-body.locked .post-tools, body.locked .new-post-box{display:none}
-body.slave #loginBtn, body.slave .post-tools, body.slave .new-post-box{display:none}
-@media(max-width:640px){body{overflow:auto}.topbar{padding-left:20px}.topbar h1{margin-left:10px}.top-info{flex-direction:column;align-items:center;gap:14px}.center{overflow:visible;height:auto}}
+
+body.locked .post-tools, body.locked .new-post-box, body.locked .corner-btn{display:none}
+body.slave #loginBtn, body.slave .post-tools, body.slave .new-post-box, body.slave .corner-btn{display:none}
+
+@media(max-width:768px){
+  body{overflow:auto}
+  .topbar{padding-left:20px}
+  .topbar h1{margin-left:10px}
+  .top-info{grid-template-columns:1fr;justify-items:center;gap:14px}
+  .corner-right{align-items:center;justify-self:center}
+  .center{overflow:visible;height:auto}
+}
 </style>
 </head>
 <body class="locked">
@@ -64,9 +91,15 @@ body.slave #loginBtn, body.slave .post-tools, body.slave .new-post-box{display:n
     <a href="mailto:manjulachandumanjulachandu@gmail.com">manjulachandumanjulachandu@gmail.com</a>
     <img id="adminPhoto" src="" alt="ಮಂಜುಳಾ ಸುನಿಲ್" onerror="this.style.display='none'">
   </div>
-  <div class="sharada-right">
+
+  <div class="sharada-center">
     <div class="head">ಶ್ರೀ ಶಾರದಾದೇವಿ</div>
     <img id="sharadaPhoto" src="" alt="ಶ್ರೀ ಶಾರದಾದೇವಿ" onerror="this.style.display='none'">
+  </div>
+
+  <div class="corner-right">
+    <img id="cornerPhoto" src="" alt="Corner Photo" style="display:none">
+    <button class="corner-btn" type="button" onclick="setCornerMegaPhoto()">📎 Corner MEGA</button>
   </div>
 </div>
 
@@ -96,6 +129,7 @@ if (!IS_MASTER) {
   document.body.classList.add("locked");
   document.getElementById("loginBtn")?.remove();
   document.querySelector(".new-post-box")?.remove();
+  document.querySelector(".corner-btn")?.remove();
 }
 
 const firebaseConfig = {
@@ -115,6 +149,8 @@ const ADMIN_UIDS = new Set([
   "6EayAZ7ZVXbAAob3hUtCCxgD44h1",
   "3S0jV0GfKrOgTf3x1xvYfS36RFJ2"
 ]);
+
+const CORNER_MEGA_KEY = "srinudi_corner_mega_url";
 
 let pendingMegaUrl = "";
 const megaBlobCache = new Map();
@@ -172,11 +208,13 @@ async function loadMegaPostPhoto(megaUrl, imgEl) {
   const cleanUrl = megaUrl.trim();
   if (megaBlobCache.has(cleanUrl)) {
     imgEl.src = megaBlobCache.get(cleanUrl);
+    imgEl.style.display = "block";
     return;
   }
   try {
     if (!cleanUrl.includes("mega.nz")) {
       imgEl.src = cleanUrl;
+      imgEl.style.display = "block";
       return;
     }
     const MegaLib = window.mega || (window.megajs && window.megajs.File ? window.megajs : null);
@@ -192,10 +230,41 @@ async function loadMegaPostPhoto(megaUrl, imgEl) {
     const objectUrl = URL.createObjectURL(blob);
     megaBlobCache.set(cleanUrl, objectUrl);
     imgEl.src = objectUrl;
+    imgEl.style.display = "block";
   } catch (err) {
     console.error("MEGA Error:", err);
     imgEl.alt = "MEGA ಫೋಟೋ ಲೋಡ್ ಆಗಲಿಲ್ಲ";
   }
+}
+
+function applyCornerMegaPhoto() {
+  const img = document.getElementById("cornerPhoto");
+  if (!img) return;
+  const savedUrl = localStorage.getItem(CORNER_MEGA_KEY) || "";
+  if (!savedUrl) {
+    img.style.display = "none";
+    return;
+  }
+  loadMegaPostPhoto(savedUrl, img);
+}
+
+function setCornerMegaPhoto() {
+  if (!IS_MASTER || !isAdminUser(auth.currentUser)) return;
+  const current = localStorage.getItem(CORNER_MEGA_KEY) || "";
+  const input = prompt("ಬಲಗಡೆ ಕಾರ್ನರ್ MEGA ಫೋಟೋ ಲಿಂಕ್ ಹಾಕಿ (ಖಾಲಿ ಮಾಡಲು '-' ಹಾಕಿ):", current);
+  if (input === null) return;
+  const url = input.trim();
+  if (url === "-") {
+    localStorage.removeItem(CORNER_MEGA_KEY);
+    applyCornerMegaPhoto();
+    return;
+  }
+  if (!isValidMegaFileUrl(url)) {
+    alert("ದಯವಿಟ್ಟು ಸರಿಯಾದ MEGA ಫೈಲ್ ಲಿಂಕ್ ಹಾಕಿ ದೊರೆ.");
+    return;
+  }
+  localStorage.setItem(CORNER_MEGA_KEY, url);
+  applyCornerMegaPhoto();
 }
 
 function attachMegaPhoto() {
@@ -437,6 +506,8 @@ async function loadPosts() {
     list.innerHTML = "<p style='text-align:center;color:#c00'>ಪೋಸ್ಟ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ</p>";
   }
 }
+
+applyCornerMegaPhoto();
 </script>
 </body>
 </html>
