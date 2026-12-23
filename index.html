@@ -40,6 +40,7 @@ body{font-family:"Noto Sans Kannada",system-ui,Arial,sans-serif;background:#fff;
 .cmt-list{margin-top:10px}
 .cmt-list div{padding:6px 0;font-size:14px;border-bottom:1px solid #f5f5f5}
 body.locked .post-tools, body.locked .new-post-box{display:none}
+body.slave #loginBtn, body.slave .post-tools, body.slave .new-post-box{display:none}
 @media(max-width:640px){body{overflow:auto}.topbar{padding-left:20px}.topbar h1{margin-left:10px}.top-info{flex-direction:column;align-items:center;gap:14px}.center{overflow:visible;height:auto}}
 </style>
 </head>
@@ -77,9 +78,16 @@ body.locked .post-tools, body.locked .new-post-box{display:none}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
+const MASTER_ORIGIN = "https://sri-nudi.vercel.app";
+const API_BASE = MASTER_ORIGIN;
+const IS_MASTER = location.hostname === "sri-nudi.vercel.app" || location.hostname === "localhost";
+
+if (!IS_MASTER) {
+  document.body.classList.add("slave");
+}
+
 const firebaseConfig = {
   apiKey: "AIzaSyBysB7M72fiuOQq6-pEJZXsVwhf3lStgmU",
   authDomain: "sri-nudi.firebaseapp.com",
@@ -91,7 +99,6 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
 const auth = firebase.auth();
 
 const ALLOWED_UID = "6EayAZ7ZVXbAAob3hUtCCxgD44h1";
@@ -104,12 +111,14 @@ function isValidMegaFileUrl(url) {
 }
 
 auth.onAuthStateChanged((user) => {
+  if (!IS_MASTER) return;
   const isAdmin = Boolean(user && user.uid === ALLOWED_UID);
   document.body.classList.toggle("locked", !isAdmin);
   document.getElementById("loginBtn").textContent = isAdmin ? "🔓" : "🔑";
 });
 
 function toggleEdit() {
+  if (!IS_MASTER) return;
   if (auth.currentUser && auth.currentUser.uid === ALLOWED_UID) {
     auth.signOut().then(() => alert("Logout ಆಯಿತು ದೊರೆ"));
     return;
@@ -126,6 +135,18 @@ function toggleEdit() {
       }
     })
     .catch((err) => alert("Login Error: " + err.message));
+}
+
+async function getAdminHeaders() {
+  const user = auth.currentUser;
+  if (!user || user.uid !== ALLOWED_UID) {
+    throw new Error("Admin login ಅಗತ್ಯವಿದೆ");
+  }
+  const token = await user.getIdToken();
+  return {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${token}`
+  };
 }
 
 async function loadMegaPostPhoto(megaUrl, imgEl) {
@@ -160,6 +181,7 @@ async function loadMegaPostPhoto(megaUrl, imgEl) {
 }
 
 function attachMegaPhoto() {
+  if (!IS_MASTER) return;
   const input = prompt("MEGA ಫೋಟೋ ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಾಡಿ (https://mega.nz/file/...):");
   if (!input) return;
   const url = input.trim();
@@ -173,28 +195,39 @@ function attachMegaPhoto() {
   loadMegaPostPhoto(pendingMegaUrl, preview.querySelector("img"));
 }
 
-function publishPost() {
+async function publishPost() {
+  if (!IS_MASTER) return;
   const textBox = document.getElementById("newPostText");
   const text = textBox.innerText.trim();
   if (!text && !pendingMegaUrl) {
     alert("ದಯವಿಟ್ಟು ಪೋಸ್ಟ್ ಬರೆಯಿರಿ ಅಥವಾ MEGA ಫೋಟೋ ಲಿಂಕ್ ಸೇರಿಸಿ ದೊರೆ");
     return;
   }
-  db.collection("srinudi_posts").add({
-    text: text,
-    photo: pendingMegaUrl || "",
-    likes: 0,
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  }).then(() => {
+  try {
+    const headers = await getAdminHeaders();
+    const res = await fetch(`${API_BASE}/api/posts`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        text,
+        photo: pendingMegaUrl || "",
+        date: new Date().toLocaleString("kn-IN")
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Save ವಿಫಲವಾಯಿತು");
+
     textBox.innerText = "";
     document.getElementById("newPostPreview").innerHTML = "";
     pendingMegaUrl = "";
-    alert("ಪೋಸ್ಟ್ (MEGA ಲಿಂಕ್ ಮಾತ್ರ) ಸೇವ್ ಆಯಿತು ದೊರೆ 😍");
+    alert("ಪೋಸ್ಟ್ Redis ನಲ್ಲಿ ಸೇವ್ ಆಯಿತು ದೊರೆ 😍");
     loadPosts();
-  }).catch((err) => alert("Error: " + err.message));
+  } catch (err) {
+    alert("Error: " + err.message);
+  }
 }
 
-function renderPostCard(item, canDelete, onLike, onDelete) {
+function renderPostCard(item, canManage, onLike, onDelete) {
   const postDiv = document.createElement("div");
   postDiv.className = "post";
 
@@ -202,8 +235,8 @@ function renderPostCard(item, canDelete, onLike, onDelete) {
   dateEl.className = "post-date";
   if (item.date) {
     dateEl.textContent = item.date;
-  } else if (item.createdAt && item.createdAt.toDate) {
-    dateEl.textContent = item.createdAt.toDate().toLocaleString("kn-IN");
+  } else if (item.createdAtMs) {
+    dateEl.textContent = new Date(Number(item.createdAtMs)).toLocaleString("kn-IN");
   }
 
   const textEl = document.createElement("div");
@@ -224,7 +257,7 @@ function renderPostCard(item, canDelete, onLike, onDelete) {
   const likeBtn = document.createElement("button");
   likeBtn.className = "like-btn";
   likeBtn.textContent = `❤️ ${item.likes || 0}`;
-  if (onLike) likeBtn.onclick = onLike;
+  if (IS_MASTER && canManage && onLike) likeBtn.onclick = onLike;
   actionsEl.appendChild(likeBtn);
 
   const cmtList = document.createElement("div");
@@ -239,7 +272,7 @@ function renderPostCard(item, canDelete, onLike, onDelete) {
 
   const toolsEl = document.createElement("div");
   toolsEl.className = "post-tools";
-  if (canDelete && onDelete) {
+  if (IS_MASTER && canManage && onDelete) {
     const delBtn = document.createElement("button");
     delBtn.className = "del-btn";
     delBtn.textContent = "🗑️ Delete";
@@ -254,63 +287,63 @@ function renderPostCard(item, canDelete, onLike, onDelete) {
 async function loadPosts() {
   const list = document.getElementById("postsList");
   list.innerHTML = "<p style='text-align:center;color:#888'>ಲೋಡ್ ಆಗುತ್ತಿದೆ...</p>";
-  const items = [];
 
-  // 1. ಹೊಸ ಪೋಸ್ಟ್‌ಗಳು (srinudi_posts)
   try {
-    const newSnap = await db.collection("srinudi_posts").orderBy("createdAt", "desc").get();
-    newSnap.forEach((doc) => {
-      items.push({ source: "new", id: doc.id, ...doc.data() });
+    const res = await fetch(`${API_BASE}/api/posts`, { cache: "no-store" });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Load ವಿಫಲವಾಯಿತು");
+
+    const items = Array.isArray(data.posts) ? data.posts : [];
+    list.innerHTML = "";
+    if (!items.length) {
+      list.innerHTML = "<p style='text-align:center;color:#888'>ಯಾವುದೇ ಪೋಸ್ಟ್ ಇಲ್ಲ</p>";
+      return;
+    }
+
+    items.forEach((item) => {
+      const card = renderPostCard(
+        item,
+        Boolean(item.id),
+        async () => {
+          try {
+            const headers = await getAdminHeaders();
+            const r = await fetch(`${API_BASE}/api/posts`, {
+              method: "PATCH",
+              headers,
+              body: JSON.stringify({ id: item.id, action: "like" })
+            });
+            const d = await r.json();
+            if (!r.ok) throw new Error(d.error || "Like ವಿಫಲವಾಯಿತು");
+            loadPosts();
+          } catch (err) {
+            alert("Error: " + err.message);
+          }
+        },
+        async () => {
+          if (!confirm("ಈ ಪೋಸ್ಟ್ ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?")) return;
+          try {
+            const headers = await getAdminHeaders();
+            const r = await fetch(`${API_BASE}/api/posts`, {
+              method: "DELETE",
+              headers,
+              body: JSON.stringify({ id: item.id })
+            });
+            const d = await r.json();
+            if (!r.ok) throw new Error(d.error || "Delete ವಿಫಲವಾಯಿತು");
+            loadPosts();
+          } catch (err) {
+            alert("Error: " + err.message);
+          }
+        }
+      );
+      list.appendChild(card);
     });
   } catch (err) {
-    console.error("srinudi_posts error:", err.code, err.message);
+    console.error("loadPosts error:", err);
+    list.innerHTML = "<p style='text-align:center;color:#c00'>ಪೋಸ್ಟ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ</p>";
   }
-
-  // 2. ಹಳೆಯ ಪೋಸ್ಟ್‌ಗಳು (posts/all ಒಳಗಿನ list ಅರೇ)
-  try {
-    const legacyDoc = await db.collection("posts").doc("all").get();
-    if (legacyDoc.exists) {
-      const data = legacyDoc.data() || {};
-      const legacyList = Array.isArray(data.list) ? [...data.list].reverse() : [];
-
-      legacyList.forEach((entry, idx) => {
-        if (entry && typeof entry === "object") {
-          items.push({ source: "legacy", id: `all_${idx}`, ...entry });
-        }
-      });
-    }
-  } catch (err) {
-    console.error("posts/all error:", err.code, err.message);
-  }
-
-  list.innerHTML = "";
-  if (!items.length) {
-    list.innerHTML = "<p style='text-align:center;color:#888'>ಯಾವುದೇ ಪೋಸ್ಟ್ ಇಲ್ಲ</p>";
-    return;
-  }
-
-  items.forEach((item) => {
-    const card = renderPostCard(
-      item,
-      item.source === "new",
-      item.source === "new"
-        ? () =>
-            db.collection("srinudi_posts")
-              .doc(item.id)
-              .update({ likes: firebase.firestore.FieldValue.increment(1) })
-              .then(loadPosts)
-        : null,
-      item.source === "new"
-        ? () => {
-            if (confirm("ಈ ಪೋಸ್ಟ್ ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?")) {
-              db.collection("srinudi_posts").doc(item.id).delete().then(loadPosts);
-            }
-          }
-        : null
-    );
-    list.appendChild(card);
-  });
 }
+
 loadPosts();
 </script>
 </body>
