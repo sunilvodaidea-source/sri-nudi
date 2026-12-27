@@ -26,7 +26,12 @@ async function verifyAdminToken(authHeader) {
   return ALLOWED_UIDS.has(data?.users?.[0]?.localId);
 }
 function safeParse(str) { try { return str ? JSON.parse(str) : null; } catch { return null; } }
-function validId(id) { return typeof id === "string" && /^post_[a-zA-Z0-9_-]+$/.test(id); }
+function validId(id) {
+  return typeof id === "string" &&
+         id.length > 0 &&
+         id.length <= 200 &&
+         !/[\x00-\x1f:]/.test(id);
+}
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
