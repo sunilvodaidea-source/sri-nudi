@@ -134,9 +134,9 @@ async function checkDatabaseStatus() {
 
     const data = doc.data() || {};
 
-    const posts = Array.isArray(data.posts)
-      ? data.posts
-      : [];
+    const posts = Array.isArray(data.list)
+  ? data.list
+  : [];
 
     console.log("🔥 Firebase Connected:", true);
     console.log("🔥 Firestore Document:", doc.exists);
