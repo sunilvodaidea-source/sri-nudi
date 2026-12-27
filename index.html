@@ -113,8 +113,7 @@ async commentId=>{if(!confirm("ಈ ಕಾಮೆಂಟ್ ಡಿಲೀಟ್ ಮ�
 async()=>{if(!confirm("ಈ ಪೋಸ್ಟ್ ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?"))return;try{const headers=await getAdminHeaders();const r=await fetch(`${API_BASE}/api/posts?id=${encodeURIComponent(item.id)}`,{method:"DELETE",headers});const d=await r.json();if(!r.ok)throw new Error(d.error||"Delete ವಿಫಲವಾಯಿತು");loadPosts();}catch(err){alert("Error: "+err.message);}});list.appendChild(card);});}catch(err){console.error("loadPosts error:",err);list.innerHTML="<p style='text-align:center;color:#c00'>ಪೋಸ್ಟ್ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ</p>";}}
 applyCornerMegaPhoto();
 if(!IS_MASTER)loadPosts();
-</script>
-  
+<script>
 async function checkDatabaseStatus() {
 
   console.log("========== ಶ್ರೀ ನುಡಿ DATABASE ==========");
@@ -176,6 +175,7 @@ async function checkDatabaseStatus() {
 
 window.addEventListener("load", checkDatabaseStatus);
 </script>
+  
 
 </body>
 </html>
