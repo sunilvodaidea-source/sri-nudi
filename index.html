@@ -65,6 +65,7 @@ body.slave #loginBtn,body.slave .post-tools,body.slave .new-post-box,body.slave 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 const MASTER_ORIGIN="https://sri-nudi.vercel.app";
 const API_BASE=MASTER_ORIGIN;
 const MASTER_HOSTS=["sri-nudi.vercel.app","localhost","127.0.0.1"];
@@ -112,5 +113,68 @@ async()=>{if(!confirm("ಈ ಪೋಸ್ಟ್ ಡಿಲೀಟ್ ಮಾಡಬೇ
 applyCornerMegaPhoto();
 if(!IS_MASTER)loadPosts();
 </script>
+  <script>
+async function checkDatabaseStatus() {
+
+  console.log("========== ಶ್ರೀ ನುಡಿ DATABASE ==========");
+
+  const sizeKB = data =>
+    (new Blob([JSON.stringify(data)]).size / 1024).toFixed(2);
+
+  // FIREBASE
+  try {
+    const db = firebase.firestore();
+
+    const doc = await db
+      .collection("posts")
+      .doc("all")
+      .get({ source: "server" });
+
+    const data = doc.data() || {};
+
+    const posts = Array.isArray(data.posts)
+      ? data.posts
+      : [];
+
+    console.log("🔥 Firebase Connected:", true);
+    console.log("🔥 Firestore Document:", doc.exists);
+    console.log("🔥 Firestore Post Count:", posts.length);
+    console.log("🔥 Firestore Data Used:", sizeKB(data), "KB");
+
+  } catch (error) {
+    console.log("❌ Firestore Error:", error.message);
+  }
+
+  // REDIS
+  try {
+    const response = await fetch(
+      "/api/posts",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    const posts = Array.isArray(data.posts)
+      ? data.posts
+      : [];
+
+    console.log("✅ Redis API Connected:", true);
+    console.log("📦 Redis Post Count:", posts.length);
+    console.log("📊 Redis Data Used:", sizeKB(posts), "KB");
+
+  } catch (error) {
+    console.log("❌ Redis Error:", error.message);
+  }
+
+  console.log("=======================================");
+}
+
+window.addEventListener("load", checkDatabaseStatus);
+</script>
+
 </body>
 </html>
