@@ -2,44 +2,29 @@
 <html lang="kn">
 <head>
 <meta charset="UTF-8">
-  <script src="https://unpkg.com/megajs@1.3.10/dist/main.browser-umd.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ಶ್ರೀ ನುಡಿ</title>
 <link rel="icon" href="data:,">
-<script src="https://unpkg.com/megajs@1.3.10/dist/main.browser-umd.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/megajs@1.3.10/dist/main.browser-umd.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Noto Sans Kannada",system-ui,Arial,sans-serif;background:#fff;color:#222;height:100vh;overflow:hidden}
 .topbar{height:52px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 60px;border-bottom:1px solid #eee}
 .topbar h1{font-size:22px;font-weight:700;margin-left:30px}
 .topbar button{padding:7px 12px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer}
-
-.top-info{
-  display:grid;
-  grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr);
-  align-items:center;
-  gap:16px;
-  max-width:1200px;
-  margin:0 auto;
-  padding:18px 20px 14px;
-  background:#fff;
-  border-bottom:1px solid #eee;
-}
+.top-info{display:grid;grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr);align-items:center;gap:16px;max-width:1200px;margin:0 auto;padding:18px 20px 14px;background:#fff;border-bottom:1px solid #eee}
 .admin-left{text-align:center;min-width:230px}
 .admin-left small{color:#000;font-weight:900;font-size:15px}
 .admin-left h3{font-weight:900;font-size:20px;color:#000;margin:6px 0}
 .admin-left a{color:#1a5fb4;font-size:13px;word-break:break-all;text-decoration:none;font-weight:700}
 .admin-left img{width:110px;height:110px;object-fit:cover;border-radius:50%;margin-top:12px;display:block;margin-left:auto;margin-right:auto;border:2px solid #eee}
-
 .sharada-center{text-align:center;min-width:230px}
 .sharada-center .head{font-weight:700;font-size:18px;margin-bottom:10px}
 .sharada-center img{width:210px;height:150px;object-fit:cover;display:block;margin:0 auto;border-radius:8px}
-
 .corner-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;justify-self:end}
 .corner-right img{width:130px;height:130px;object-fit:cover;border-radius:10px;border:1px solid #eee;background:#fafafa}
 .corner-btn{padding:6px 12px;border:1px solid #0b7ac2;color:#0b7ac2;background:#fff;border-radius:16px;cursor:pointer;font-size:12px;font-weight:600}
-
 .center{max-width:800px;margin:0 auto;overflow-y:auto;height:calc(100vh - 52px - 235px);padding:18px 20px;background:#fff}
 .post{background:#fff;padding:16px 0;margin-bottom:16px;border-bottom:1px solid #eee}
 .post .new{min-height:100px;outline:none;white-space:pre-wrap;font-size:19px;line-height:1.8;border:1px solid #ccc;border-radius:12px;padding:14px;background:#fff;cursor:text}
@@ -64,452 +49,68 @@ body{font-family:"Noto Sans Kannada",system-ui,Arial,sans-serif;background:#fff;
 .cmt-form .cmt-name{width:130px}
 .cmt-form .cmt-text{flex:1;min-width:160px}
 .cmt-form button{padding:6px 12px;border:none;background:#0b7ac2;color:#fff;border-radius:10px;cursor:pointer;font-family:inherit}
-
-body.locked .post-tools, body.locked .new-post-box, body.locked .corner-btn{display:none}
-body.slave #loginBtn, body.slave .post-tools, body.slave .new-post-box, body.slave .corner-btn{display:none}
-
-@media(max-width:768px){
-  body{overflow:auto}
-  .topbar{padding-left:20px}
-  .topbar h1{margin-left:10px}
-  .top-info{grid-template-columns:1fr;justify-items:center;gap:14px}
-  .corner-right{align-items:center;justify-self:center}
-  .center{overflow:visible;height:auto}
-}
+body.locked .post-tools,body.locked .new-post-box,body.locked .corner-btn{display:none}
+body.slave #loginBtn,body.slave .post-tools,body.slave .new-post-box,body.slave .corner-btn{display:none}
+@media(max-width:768px){body{overflow:auto}.topbar{padding-left:20px}.topbar h1{margin-left:10px}.top-info{grid-template-columns:1fr;justify-items:center;gap:14px}.corner-right{align-items:center;justify-self:center}.center{overflow:visible;height:auto}}
 </style>
-  <script src="https://unpkg.com/megajs@1.3.10/dist/main.browser-umd.js"></script>
 </head>
 <body class="locked">
-
-<div class="topbar">
-  <h1>ಶ್ರೀ ನುಡಿ</h1>
-  <button id="loginBtn" onclick="toggleEdit()">🔑</button>
-</div>
-
+<div class="topbar"><h1>ಶ್ರೀ ನುಡಿ</h1><button id="loginBtn" onclick="toggleEdit()">🔑</button></div>
 <div class="top-info">
-  <div class="admin-left">
-    <small>ವೆಬ್ ಪೇಜ್ ಸಂಪಾದಕರು :</small>
-    <h3>ಮಂಜುಳಾ ಸುನಿಲ್</h3>
-    <a href="mailto:manjulachandumanjulachandu@gmail.com">manjulachandumanjulachandu@gmail.com</a>
-    <img id="adminPhoto" src="" alt="ಮಂಜುಳಾ ಸುನಿಲ್" onerror="this.style.display='none'">
-  </div>
-
-  <div class="sharada-center">
-    <div class="head">ಶ್ರೀ ಶಾರದಾದೇವಿ</div>
-    <img id="sharadaPhoto" src="" alt="ಶ್ರೀ ಶಾರದಾದೇವಿ" onerror="this.style.display='none'">
-  </div>
-
-  <div class="corner-right">
-    <img id="cornerPhoto" src="" alt="Corner Photo" style="display:none">
-    <button class="corner-btn" type="button" onclick="setCornerMegaPhoto()">ಮಂಜುಳಾ ಸುನಿಲ್</button>
-  </div>
+<div class="admin-left"><small>ವೆಬ್ ಪೇಜ್ ಸಂಪಾದಕರು :</small><h3>ಮಂಜುಳಾ ಸುನಿಲ್</h3><a href="mailto:manjulachandumanjulachandu@gmail.com">manjulachandumanjulachandu@gmail.com</a><img id="adminPhoto" src="" alt="ಮಂಜುಳಾ ಸುನಿಲ್" onerror="this.style.display='none'"></div>
+<div class="sharada-center"><div class="head">ಶ್ರೀ ಶಾರದಾದೇವಿ</div><img id="sharadaPhoto" src="" alt="ಶ್ರೀ ಶಾರದಾದೇವಿ" onerror="this.style.display='none'"></div>
+<div class="corner-right"><img id="cornerPhoto" src="" alt="Corner Photo" style="display:none"><button class="corner-btn" type="button" onclick="setCornerMegaPhoto()">ಮಂಜುಳಾ ಸುನಿಲ್</button></div>
 </div>
-
-<div class="center">
-  <div class="post new-post-box">
-    <div class="new" id="newPostText" contenteditable="true"></div>
-    <div class="post-photo" id="newPostPreview"></div>
-    <div class="post-tools">
-      <button class="mega-btn" onclick="attachMegaPhoto()">📎 MEGA ಫೋಟೋ</button>
-      <button class="send-btn" onclick="publishPost()">ಪೋಸ್ಟ್ ಪ್ರಕಟಿಸಿ ➤</button>
-    </div>
-  </div>
-  <div id="postsList"></div>
-</div>
-
+<div class="center"><div class="post new-post-box"><div class="new" id="newPostText" contenteditable="true"></div><div class="post-photo" id="newPostPreview"></div><div class="post-tools"><button class="mega-btn" onclick="attachMegaPhoto()">📎 MEGA ಫೋಟೋ</button><button class="send-btn" onclick="publishPost()">ಪೋಸ್ಟ್ ಪ್ರಕಟಿಸಿ ➤</button></div></div><div id="postsList"></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
 <script>
-const MASTER_ORIGIN = "https://sri-nudi.vercel.app";
-const API_BASE = MASTER_ORIGIN;
-const MASTER_HOSTS = ["sri-nudi.vercel.app", "localhost", "127.0.0.1"];
-const IS_MASTER = MASTER_HOSTS.includes(location.hostname);
-
-if (!IS_MASTER) {
-  document.body.classList.add("slave");
-  document.body.classList.add("locked");
-  document.getElementById("loginBtn")?.remove();
-  document.querySelector(".new-post-box")?.remove();
-  document.querySelector(".corner-btn")?.remove();
-}
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBysB7M72fiuOQq6-pEJZXsVwhf3lStgmU",
-  authDomain: "sri-nudi.firebaseapp.com",
-  projectId: "sri-nudi",
-  storageBucket: "sri-nudi.firebasestorage.app",
-  messagingSenderId: "927605255264",
-  appId: "1:927605255264:web:8fe0b6276f05c52b8ae705",
-  measurementId: "G-GQLBMGL463"
-};
-
+const MASTER_ORIGIN="https://sri-nudi.vercel.app";
+const API_BASE=MASTER_ORIGIN;
+const MASTER_HOSTS=["sri-nudi.vercel.app","localhost","127.0.0.1"];
+const IS_MASTER=MASTER_HOSTS.includes(location.hostname);
+if(!IS_MASTER){document.body.classList.add("slave","locked");document.getElementById("loginBtn")?.remove();document.querySelector(".new-post-box")?.remove();document.querySelector(".corner-btn")?.remove();}
+const firebaseConfig={apiKey:"AIzaSyBysB7M72fiuOQq6-pEJZXsVwhf3lStgmU",authDomain:"sri-nudi.firebaseapp.com",projectId:"sri-nudi",storageBucket:"sri-nudi.firebasestorage.app",messagingSenderId:"927605255264",appId:"1:927605255264:web:8fe0b6276f05c52b8ae705",measurementId:"G-GQLBMGL463"};
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-
-const ADMIN_UIDS = new Set([
-  "6EayAZ7ZVXbAAob3hUtCCxgD44h1",
-  "3S0jV0GfKrOgTf3x1xvYfS36RFJ2"
-]);
-
-const CORNER_MEGA_KEY = "srinudi_corner_mega_url";
-
-let pendingMegaUrl = "";
-const megaBlobCache = new Map();
-
-function isAdminUser(user) {
-  return Boolean(user && ADMIN_UIDS.has(user.uid));
+const auth=firebase.auth();
+const ADMIN_UIDS=new Set(["6EayAZ7ZVXbAAob3hUtCCxgD44h1","3S0jV0GfKrOgTf3x1xvYfS36RFJ2"]);
+const CORNER_MEGA_KEY="srinudi_corner_mega_url";
+let pendingMegaUrl="";
+const megaBlobCache=new Map();
+function isAdminUser(user){return Boolean(user&&ADMIN_UIDS.has(user.uid));}
+function isValidMegaFileUrl(url){return /^https:\/\/mega\.nz\/(file\/|#!)/.test(url);}
+auth.onAuthStateChanged(user=>{if(!IS_MASTER)return;const admin=isAdminUser(user);document.body.classList.toggle("locked",!admin);document.getElementById("loginBtn").textContent=admin?"🔓":"🔑";loadPosts();});
+function toggleEdit(){if(!IS_MASTER)return;if(isAdminUser(auth.currentUser)){auth.signOut().then(()=>alert("Logout ಆಯಿತು ದೊರೆ"));return;}const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});auth.signInWithPopup(provider).then(result=>{if(isAdminUser(result.user)){alert("Admin Login Success ದೊರೆ 😍");}else{alert("Admin Access ಇಲ್ಲ");auth.signOut();}}).catch(err=>alert("Login Error: "+err.message));}
+async function getAdminHeaders(){const user=auth.currentUser;if(!IS_MASTER||!isAdminUser(user))throw new Error("Admin login ಅಗತ್ಯವಿದೆ");const token=await user.getIdToken(true);return {"Content-Type":"application/json","Authorization":`Bearer ${token}`};}
+async function loadMegaPostPhoto(megaUrl,imgEl){if(!megaUrl||!imgEl)return;const cleanUrl=megaUrl.trim();if(megaBlobCache.has(cleanUrl)){imgEl.src=megaBlobCache.get(cleanUrl);imgEl.style.display="block";return;}try{if(!cleanUrl.includes("mega.nz")){imgEl.src=cleanUrl;imgEl.style.display="block";return;}const MegaLib=window.mega||(window.megajs&&window.megajs.File?window.megajs:null);if(!MegaLib||!MegaLib.File)throw new Error("megajs ಲೋಡ್ ಆಗಿಲ್ಲ");const file=MegaLib.File.fromURL(cleanUrl);await file.loadAttributes();const data=await file.downloadBuffer();const ext=(file.name||"").split(".").pop().toLowerCase();const mimeMap={png:"image/png",webp:"image/webp",gif:"image/gif",jpg:"image/jpeg",jpeg:"image/jpeg"};const blob=new Blob([data],{type:mimeMap[ext]||"image/jpeg"});const objectUrl=URL.createObjectURL(blob);megaBlobCache.set(cleanUrl,objectUrl);imgEl.src=objectUrl;imgEl.style.display="block";}catch(err){console.error("MEGA Error:",err);imgEl.alt="MEGA ಫೋಟೋ ಲೋಡ್ ಆಗಲಿಲ್ಲ";}}
+function applyCornerMegaPhoto(){const img=document.getElementById("cornerPhoto");if(!img)return;const url=localStorage.getItem(CORNER_MEGA_KEY)||"";if(!url){img.style.display="none";return;}loadMegaPostPhoto(url,img);}
+function setCornerMegaPhoto(){if(!IS_MASTER||!isAdminUser(auth.currentUser))return;const current=localStorage.getItem(CORNER_MEGA_KEY)||"";const input=prompt("ಬಲಗಡೆ ಕಾರ್ನರ್ MEGA ಫೋಟೋ ಲಿಂಕ್ ಹಾಕಿ (ಖಾಲಿ ಮಾಡಲು '-' ಹಾಕಿ):",current);if(input===null)return;const url=input.trim();if(url==="-"){localStorage.removeItem(CORNER_MEGA_KEY);applyCornerMegaPhoto();return;}if(!isValidMegaFileUrl(url)){alert("ದಯವಿಟ್ಟು ಸರಿಯಾದ MEGA ಫೈಲ್ ಲಿಂಕ್ ಹಾಕಿ ದೊರೆ.");return;}localStorage.setItem(CORNER_MEGA_KEY,url);applyCornerMegaPhoto();}
+function attachMegaPhoto(){if(!IS_MASTER||!isAdminUser(auth.currentUser))return;const input=prompt("MEGA ಫೋಟೋ ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಾಡಿ (https://mega.nz/file/...):");if(!input)return;const url=input.trim();if(!isValidMegaFileUrl(url)){alert("ದಯವಿಟ್ಟು ಸರಿಯಾದ MEGA ಫೈಲ್ ಲಿಂಕ್ ಹಾಕಿ ದೊರೆ.");return;}pendingMegaUrl=url;const preview=document.getElementById("newPostPreview");preview.innerHTML="";const img=document.createElement("img");img.alt="ಲೋಡ್ ಆಗುತ್ತಿದೆ...";preview.appendChild(img);loadMegaPostPhoto(url,img);}
+async function publishPost(){if(!IS_MASTER)return;const textBox=document.getElementById("newPostText");const text=textBox.innerText.trim();if(!text&&!pendingMegaUrl){alert("ದಯವಿಟ್ಟು ಪೋಸ್ಟ್ ಬರೆಯಿರಿ ಅಥವಾ MEGA ಫೋಟೋ ಲಿಂಕ್ ಸೇರಿಸಿ ದೊರೆ");return;}try{const headers=await getAdminHeaders();const res=await fetch(`${API_BASE}/api/posts`,{method:"POST",headers,body:JSON.stringify({text,photo:pendingMegaUrl||"",date:new Date().toLocaleString("kn-IN",{timeZone:"Asia/Kolkata"})})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Save ವಿಫಲವಾಯಿತು");textBox.innerText="";document.getElementById("newPostPreview").innerHTML="";pendingMegaUrl="";alert("ಪೋಸ್ಟ್ Redis ನಲ್ಲಿ ಸೇವ್ ಆಯಿತು ದೊರೆ 😍");loadPosts();}catch(err){alert("Error: "+err.message);}}
+async function adminPatch(id,action,extra={}){const headers=await getAdminHeaders();const r=await fetch(`${API_BASE}/api/posts`,{method:"PATCH",headers,body:JSON.stringify({id,action,...extra})});const d=await r.json();if(!r.ok)throw new Error(d.error||"ಬದಲಾವಣೆ ವಿಫಲವಾಯಿತು");await loadPosts();}
+function renderPostCard(item,canManage,isAdminNow,onLike,onComment,onDeleteComment,onDeletePost){
+const postDiv=document.createElement("div");postDiv.className="post";
+const dateEl=document.createElement("div");dateEl.className="post-date";if(item.date)dateEl.textContent=item.date;else if(item.createdAtMs)dateEl.textContent=new Date(Number(item.createdAtMs)).toLocaleString("kn-IN",{timeZone:"Asia/Kolkata"});
+const photoEl=document.createElement("div");photoEl.className="post-photo";if(item.photo){const img=document.createElement("img");img.alt="ಲೋಡ್ ಆಗುತ್ತಿದೆ...";photoEl.appendChild(img);loadMegaPostPhoto(item.photo,img);}
+const textEl=document.createElement("div");textEl.className="post-text";textEl.textContent=item.text||"";
+const actionsEl=document.createElement("div");actionsEl.className="actions";const likeBtn=document.createElement("button");likeBtn.className="like-btn";likeBtn.textContent=`❤️ ${item.likes||0}`;if(canManage&&onLike)likeBtn.onclick=onLike;actionsEl.appendChild(likeBtn);
+const cmtList=document.createElement("div");cmtList.className="cmt-list";if(Array.isArray(item.cmts))item.cmts.forEach(c=>{const row=document.createElement("div");row.className="cmt-item";const span=document.createElement("span");span.textContent=typeof c==="string"?c:`${c?.name?c.name+": ":""}${c?.text||""}`;row.appendChild(span);if(IS_MASTER&&isAdminNow&&c?.id&&onDeleteComment){const b=document.createElement("button");b.className="cmt-del";b.textContent="✕";b.title="ಕಾಮೆಂಟ್ ಅಳಿಸಿ";b.onclick=()=>onDeleteComment(c.id);row.appendChild(b);}cmtList.appendChild(row);});
+const cmtForm=document.createElement("form");cmtForm.className="cmt-form";const nameInput=document.createElement("input");nameInput.className="cmt-name";nameInput.type="text";nameInput.placeholder="ನಿಮ್ಮ ಹೆಸರು";const textInput=document.createElement("input");textInput.className="cmt-text";textInput.type="text";textInput.placeholder="ಕಾಮೆಂಟ್ ಬರೆಯಿರಿ...";const sendCmtBtn=document.createElement("button");sendCmtBtn.type="submit";sendCmtBtn.textContent="ಕಳುಹಿಸಿ";cmtForm.onsubmit=async e=>{e.preventDefault();const text=textInput.value.trim();if(!text||!onComment)return;await onComment(nameInput.value.trim(),text,()=>{textInput.value="";});};cmtForm.append(nameInput,textInput,sendCmtBtn);
+const toolsEl=document.createElement("div");toolsEl.className="post-tools";
+if(IS_MASTER&&isAdminNow&&canManage){
+const editBtn=document.createElement("button");editBtn.type="button";editBtn.textContent="✏️ Edit Post";editBtn.onclick=async()=>{const newText=prompt("ಪೋಸ್ಟ್ ತಿದ್ದುಪಡಿ ಮಾಡಿ:",item.text||"");if(newText===null||newText===(item.text||""))return;if(!newText.trim()&&!item.photo){alert("ಖಾಲಿ ಪೋಸ್ಟ್ ಉಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ");return;}try{await adminPatch(item.id,"edit",{text:newText.trim()});}catch(err){alert("Edit Error: "+err.message);}};toolsEl.appendChild(editBtn);
+if(item.photo){const photoBtn=document.createElement("button");photoBtn.type="button";photoBtn.className="del-btn";photoBtn.textContent="🖼️ Delete Photo";photoBtn.onclick=async()=>{if(!item.text?.trim()){alert("ಈ ಪೋಸ್ಟ್‌ನಲ್ಲಿ ಬರಹವಿಲ್ಲ. ಫೋಟೋ ತೆಗೆದರೆ ಪೋಸ್ಟ್ ಖಾಲಿಯಾಗುತ್ತದೆ.");return;}if(!confirm("ಈ ಪೋಸ್ಟ್‌ನ ಫೋಟೋ ಮಾತ್ರ ತೆಗೆಯಬೇಕೇ?"))return;try{await adminPatch(item.id,"deletePhoto");}catch(err){alert("Photo Delete Error: "+err.message);}};toolsEl.appendChild(photoBtn);}
+const delBtn=document.createElement("button");delBtn.type="button";delBtn.className="del-btn";delBtn.textContent="🗑️ Delete Post";delBtn.onclick=onDeletePost;toolsEl.appendChild(delBtn);
 }
-
-function isValidMegaFileUrl(url) {
-  return /^https:\/\/mega\.nz\/(file|#!)/.test(url);
+postDiv.append(dateEl,photoEl,textEl,actionsEl,cmtList,cmtForm,toolsEl);return postDiv;
 }
-
-auth.onAuthStateChanged((user) => {
-  if (!IS_MASTER) return;
-  const isAdmin = isAdminUser(user);
-  document.body.classList.toggle("locked", !isAdmin);
-  document.getElementById("loginBtn").textContent = isAdmin ? "🔓" : "🔑";
-  loadPosts();
-});
-
-function toggleEdit() {
-  if (!IS_MASTER) return;
-  if (isAdminUser(auth.currentUser)) {
-    auth.signOut().then(() => alert("Logout ಆಯಿತು ದೊರೆ"));
-    return;
-  }
-  const provider = new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: "select_account" });
-  auth.signInWithPopup(provider)
-    .then((result) => {
-      if (isAdminUser(result.user)) {
-        alert("Admin Login Success ದೊರೆ 😍");
-      } else {
-        alert("Admin Access ಇಲ್ಲ");
-        auth.signOut();
-      }
-    })
-    .catch((err) => alert("Login Error: " + err.message));
-}
-
-async function getAdminHeaders() {
-  const user = auth.currentUser;
-  if (!isAdminUser(user)) {
-    throw new Error("Admin login ಅಗತ್ಯವಿದೆ");
-  }
-  const token = await user.getIdToken(true);
-  return {
-    "Content-Type": "application/json",
-    "Authorization": `Bearer ${token}`
-  };
-}
-
-async function loadMegaPostPhoto(megaUrl, imgEl) {
-  if (!megaUrl || !imgEl) return;
-  const cleanUrl = megaUrl.trim();
-  if (megaBlobCache.has(cleanUrl)) {
-    imgEl.src = megaBlobCache.get(cleanUrl);
-    imgEl.style.display = "block";
-    return;
-  }
-  try {
-    if (!cleanUrl.includes("mega.nz")) {
-      imgEl.src = cleanUrl;
-      imgEl.style.display = "block";
-      return;
-    }
-    const MegaLib = window.mega || (window.megajs && window.megajs.File ? window.megajs : null);
-    if (!MegaLib || !MegaLib.File) throw new Error("megajs ಲೋಡ್ ಆಗಿಲ್ಲ");
-
-    const file = MegaLib.File.fromURL(cleanUrl);
-    await file.loadAttributes();
-    const data = await file.downloadBuffer();
-
-    const ext = (file.name || "").split(".").pop().toLowerCase();
-    const mimeMap = { png: "image/png", webp: "image/webp", gif: "image/gif", jpg: "image/jpeg", jpeg: "image/jpeg" };
-    const blob = new Blob([data], { type: mimeMap[ext] || "image/jpeg" });
-    const objectUrl = URL.createObjectURL(blob);
-    megaBlobCache.set(cleanUrl, objectUrl);
-    imgEl.src = objectUrl;
-    imgEl.style.display = "block";
-  } catch (err) {
-    console.error("MEGA Error:", err);
-    imgEl.alt = "MEGA ಫೋಟೋ ಲೋಡ್ ಆಗಲಿಲ್ಲ";
-  }
-}
-
-function applyCornerMegaPhoto() {
-  const img = document.getElementById("cornerPhoto");
-  if (!img) return;
-  const savedUrl = localStorage.getItem(CORNER_MEGA_KEY) || "";
-  if (!savedUrl) {
-    img.style.display = "none";
-    return;
-  }
-  loadMegaPostPhoto(savedUrl, img);
-}
-
-function setCornerMegaPhoto() {
-  if (!IS_MASTER || !isAdminUser(auth.currentUser)) return;
-  const current = localStorage.getItem(CORNER_MEGA_KEY) || "";
-  const input = prompt("ಬಲಗಡೆ ಕಾರ್ನರ್ MEGA ಫೋಟೋ ಲಿಂಕ್ ಹಾಕಿ (ಖಾಲಿ ಮಾಡಲು '-' ಹಾಕಿ):", current);
-  if (input === null) return;
-  const url = input.trim();
-  if (url === "-") {
-    localStorage.removeItem(CORNER_MEGA_KEY);
-    applyCornerMegaPhoto();
-    return;
-  }
-  if (!isValidMegaFileUrl(url)) {
-    alert("ದಯವಿಟ್ಟು ಸರಿಯಾದ MEGA ಫೈಲ್ ಲಿಂಕ್ ಹಾಕಿ ದೊರೆ.");
-    return;
-  }
-  localStorage.setItem(CORNER_MEGA_KEY, url);
-  applyCornerMegaPhoto();
-}
-
-function attachMegaPhoto() {
-  if (!IS_MASTER) return;
-  const input = prompt("MEGA ಫೋಟೋ ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಾಡಿ (https://mega.nz/file/...):");
-  if (!input) return;
-  const url = input.trim();
-  if (!isValidMegaFileUrl(url)) {
-    alert("ದಯವಿಟ್ಟು ಸರಿಯಾದ MEGA ಫೈಲ್ ಲಿಂಕ್ ಹಾಕಿ ದೊರೆ.");
-    return;
-  }
-  pendingMegaUrl = url;
-  const preview = document.getElementById("newPostPreview");
-  preview.innerHTML = `<img alt="ಲೋಡ್ ಆಗುತ್ತಿದೆ...">`;
-  loadMegaPostPhoto(pendingMegaUrl, preview.querySelector("img"));
-}
-
-async function publishPost() {
-  if (!IS_MASTER) return;
-  const textBox = document.getElementById("newPostText");
-  const text = textBox.innerText.trim();
-  if (!text && !pendingMegaUrl) {
-    alert("ದಯವಿಟ್ಟು ಪೋಸ್ಟ್ ಬರೆಯಿರಿ ಅಥವಾ MEGA ಫೋಟೋ ಲಿಂಕ್ ಸೇರಿಸಿ ದೊರೆ");
-    return;
-  }
-  try {
-    const headers = await getAdminHeaders();
-    const res = await fetch(`${API_BASE}/api/posts`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        text,
-        photo: pendingMegaUrl || "",
-        date: new Date().toLocaleString("kn-IN", { timeZone: "Asia/Kolkata" })
-      })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Save ವಿಫಲವಾಯಿತು");
-
-    textBox.innerText = "";
-    document.getElementById("newPostPreview").innerHTML = "";
-    pendingMegaUrl = "";
-    alert("ಪೋಸ್ಟ್ Redis ನಲ್ಲಿ ಸೇವ್ ಆಯಿತು ದೊರೆ 😍");
-    loadPosts();
-  } catch (err) {
-    alert("Error: " + err.message);
-  }
-}
-
-function renderPostCard(item, canManage, isAdminNow, onLike, onComment, onDeleteComment, onDeletePost) {
-  const postDiv = document.createElement("div");
-  postDiv.className = "post";
-
-  const dateEl = document.createElement("div");
-  dateEl.className = "post-date";
-  if (item.date) {
-    dateEl.textContent = item.date;
-  } else if (item.createdAtMs) {
-    dateEl.textContent = new Date(Number(item.createdAtMs)).toLocaleString("kn-IN", { timeZone: "Asia/Kolkata" });
-  }
-
-  const photoEl = document.createElement("div");
-  photoEl.className = "post-photo";
-  if (item.photo) {
-    const img = document.createElement("img");
-    img.alt = "ಲೋಡ್ ಆಗುತ್ತಿದೆ...";
-    photoEl.appendChild(img);
-    loadMegaPostPhoto(item.photo, img);
-  }
-
-  const textEl = document.createElement("div");
-  textEl.className = "post-text";
-  textEl.textContent = item.text || "";
-
-  const actionsEl = document.createElement("div");
-  actionsEl.className = "actions";
-  const likeBtn = document.createElement("button");
-  likeBtn.className = "like-btn";
-  likeBtn.textContent = `❤️ ${item.likes || 0}`;
-  if (canManage && onLike) likeBtn.onclick = onLike;
-  actionsEl.appendChild(likeBtn);
-
-  const cmtList = document.createElement("div");
-  cmtList.className = "cmt-list";
-  if (Array.isArray(item.cmts)) {
-    item.cmts.forEach((c) => {
-      const row = document.createElement("div");
-      row.className = "cmt-item";
-
-      const span = document.createElement("span");
-      if (typeof c === "string") {
-        span.textContent = c;
-      } else {
-        span.textContent = `${c.name ? c.name + ": " : ""}${c.text || ""}`;
-      }
-      row.appendChild(span);
-
-      if (IS_MASTER && isAdminNow && c?.id && onDeleteComment) {
-        const delCmtBtn = document.createElement("button");
-        delCmtBtn.className = "cmt-del";
-        delCmtBtn.textContent = "✕";
-        delCmtBtn.title = "ಕಾಮೆಂಟ್ ಅಳಿಸಿ";
-        delCmtBtn.onclick = () => onDeleteComment(c.id);
-        row.appendChild(delCmtBtn);
-      }
-
-      cmtList.appendChild(row);
-    });
-  }
-
-  const cmtForm = document.createElement("form");
-  cmtForm.className = "cmt-form";
-
-  const nameInput = document.createElement("input");
-  nameInput.className = "cmt-name";
-  nameInput.type = "text";
-  nameInput.placeholder = "ನಿಮ್ಮ ಹೆಸರು";
-
-  const textInput = document.createElement("input");
-  textInput.className = "cmt-text";
-  textInput.type = "text";
-  textInput.placeholder = "ಕಾಮೆಂಟ್ ಬರೆಯಿರಿ...";
-
-  const sendCmtBtn = document.createElement("button");
-  sendCmtBtn.type = "submit";
-  sendCmtBtn.textContent = "ಕಳುಹಿಸಿ";
-
-  cmtForm.onsubmit = async (e) => {
-    e.preventDefault();
-    const cmtText = textInput.value.trim();
-    if (!cmtText) return;
-    await onComment(nameInput.value.trim(), cmtText, () => {
-      textInput.value = "";
-    });
-  };
-  cmtForm.append(nameInput, textInput, sendCmtBtn);
-
-  const toolsEl = document.createElement("div");
-  toolsEl.className = "post-tools";
-  if (IS_MASTER && isAdminNow && canManage && onDeletePost) {
-    const delBtn = document.createElement("button");
-    delBtn.className = "del-btn";
-    delBtn.textContent = "🗑️ Delete";
-    delBtn.onclick = onDeletePost;
-    toolsEl.appendChild(delBtn);
-  }
-
-  postDiv.append(dateEl, photoEl, textEl, actionsEl, cmtList, cmtForm, toolsEl);
-  return postDiv;
-}
-
-async function loadPosts() {
-  const list = document.getElementById("postsList");
-  list.innerHTML = "<p style='text-align:center;color:#888'>ಲೋಡ್ ಆಗುತ್ತಿದೆ...</p>";
-
-  try {
-    const res = await fetch(`${API_BASE}/api/posts`, { cache: "no-store" });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Load ವಿಫಲವಾಯಿತು");
-
-    const items = Array.isArray(data.posts) ? data.posts : [];
-    const isAdminNow = IS_MASTER && isAdminUser(auth.currentUser);
-    list.innerHTML = "";
-
-    if (!items.length) {
-      list.innerHTML = "<p style='text-align:center;color:#888'>ಯಾವುದೇ ಪೋಸ್ಟ್ ಇಲ್ಲ</p>";
-      return;
-    }
-
-    items.forEach((item) => {
-      const card = renderPostCard(
-        item,
-        Boolean(item.id),
-        isAdminNow,
-        async () => {
-          try {
-            const r = await fetch(`${API_BASE}/api/posts`, {
-              method: "PATCH",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ id: item.id, action: "like" })
-            });
-            const d = await r.json();
-            if (!r.ok) throw new Error(d.error || "Like ವಿಫಲವಾಯಿತು");
-            loadPosts();
-          } catch (err) {
-            alert("Error: " + err.message);
-          }
-        },
-        async (name, text, clearInput) => {
-          try {
-            const r = await fetch(`${API_BASE}/api/posts`, {
-              method: "PATCH",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ id: item.id, action: "comment", name, text })
-            });
-            const d = await r.json();
-            if (!r.ok) throw new Error(d.error || "Comment ವಿಫಲವಾಯಿತು");
-            clearInput();
-            loadPosts();
-          } catch (err) {
-            alert("Error: " + err.message);
-          }
-        },
-        async (commentId) => {
-          if (!confirm("ಈ ಕಾಮೆಂಟ್ ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?")) return;
-          try {
-            const headers = await getAdminHeaders();
-            const r = await fetch(
-              `${API_BASE}/api/posts?id=${encodeURIComponent(item.id)}&commentId=${encodeURIComponent(commentId)}`,
-              { method: "DELETE", headers }
-            );
-            const d = await r.json();
-            if (!r.ok) throw new Error(d.error || "Comment delete ವಿಫಲವಾಯಿತು");
-            loadPosts();
-          } catch (err) {
-            alert("Error: " + err.message);
-          }
-        },
-        async () => {
-          if (!confirm("ಈ ಪೋಸ್ಟ್ ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?")) return;
-          try {
-            const headers = await getAdminHeaders();
-            const r = await fetch(
-              `${API_BASE}/api/posts?id=${encodeURIComponent(item.id)}`,
-              { method: "DELETE", headers }
-            );
-            const d = await r.json();
-            if (!r.ok) throw new Error(d.error || "Delete ವಿಫಲವಾಯಿತು");
-            loadPosts();
-          } catch (err) {
-            alert("Error: " + err.message);
-          }
-        }
-      );
-      list.appendChild(card);
-    });
-  } catch (err) {
-    console.error("loadPosts error:", err);
-    list.innerHTML = "<p style='text-align:center;color:#c00'>ಪೋಸ್ಟ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ</p>";
-  }
-}
-
+async function loadPosts(){const list=document.getElementById("postsList");list.innerHTML="<p style='text-align:center;color:#888'>ಲೋಡ್ ಆಗುತ್ತಿದೆ...</p>";try{const res=await fetch(`${API_BASE}/api/posts`,{cache:"no-store"});const data=await res.json();if(!res.ok)throw new Error(data.error||"Load ವಿಫಲವಾಯಿತು");const items=Array.isArray(data.posts)?data.posts:[];const isAdminNow=IS_MASTER&&isAdminUser(auth.currentUser);list.innerHTML="";if(!items.length){list.innerHTML="<p style='text-align:center;color:#888'>ಯಾವುದೇ ಪೋಸ್ಟ್ ಇಲ್ಲ</p>";return;}items.forEach(item=>{const card=renderPostCard(item,Boolean(item.id),isAdminNow,
+async()=>{try{const r=await fetch(`${API_BASE}/api/posts`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:item.id,action:"like"})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Like ವಿಫಲವಾಯಿತು");loadPosts();}catch(err){alert("Error: "+err.message);}},
+async(name,text,clearInput)=>{try{const r=await fetch(`${API_BASE}/api/posts`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:item.id,action:"comment",name,text})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Comment ವಿಫಲವಾಯಿತು");clearInput();loadPosts();}catch(err){alert("Error: "+err.message);}},
+async commentId=>{if(!confirm("ಈ ಕಾಮೆಂಟ್ ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?"))return;try{const headers=await getAdminHeaders();const r=await fetch(`${API_BASE}/api/posts?id=${encodeURIComponent(item.id)}&commentId=${encodeURIComponent(commentId)}`,{method:"DELETE",headers});const d=await r.json();if(!r.ok)throw new Error(d.error||"Comment delete ವಿಫಲವಾಯಿತು");loadPosts();}catch(err){alert("Error: "+err.message);}},
+async()=>{if(!confirm("ಈ ಪೋಸ್ಟ್ ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?"))return;try{const headers=await getAdminHeaders();const r=await fetch(`${API_BASE}/api/posts?id=${encodeURIComponent(item.id)}`,{method:"DELETE",headers});const d=await r.json();if(!r.ok)throw new Error(d.error||"Delete ವಿಫಲವಾಯಿತು");loadPosts();}catch(err){alert("Error: "+err.message);}});list.appendChild(card);});}catch(err){console.error("loadPosts error:",err);list.innerHTML="<p style='text-align:center;color:#c00'>ಪೋಸ್ಟ್ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ</p>";}}
 applyCornerMegaPhoto();
+if(!IS_MASTER)loadPosts();
 </script>
 </body>
 </html>
